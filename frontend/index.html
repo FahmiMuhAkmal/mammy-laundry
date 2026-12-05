@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mammy Laundry — Bersih, Wangi, Rapi</title>
+  <meta name="description" content="Mammy Laundry Makassar: cuci lipat hanya Rp8.000/kg. Pesan online, lacak cucian, dan bayar dengan mudah." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧺</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#/" class="brand" aria-label="Mammy Laundry beranda">
+        <span class="brand-icon">🧺</span>
+        <span>Mammy<b>Laundry</b></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#/" data-route="home">Beranda</a>
+        <a href="#/pesan" data-route="pesan">Pesan</a>
+        <a href="#/lacak" data-route="lacak">Lacak</a>
+        <a href="#/riwayat" data-route="riwayat">Riwayat</a>
+        <a href="#/admin" data-route="admin" class="nav-admin">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= BERANDA ================= -->
+    <section class="page" data-page="home">
+      <div class="hero">
+        <div class="bubbles" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-text reveal">
+            <span class="pill">✨ Laundry kiloan terpercaya di Makassar</span>
+            <h1>Cucian Bersih, Wangi &amp; Rapi.<br /><span class="gradient-text">Serahkan pada Mammy!</span></h1>
+            <p>Pesan online dalam 1 menit, pantau proses cucian secara real-time, dan bayar sesuka Anda — tunai, transfer, QRIS, atau e-wallet.</p>
+            <div class="hero-cta">
+              <a href="#/pesan" class="btn btn-primary btn-lg">Pesan Sekarang →</a>
+              <a href="#/lacak" class="btn btn-ghost btn-lg">Lacak Cucian</a>
+            </div>
+            <ul class="hero-points">
+              <li>⏱️ Selesai 2 hari</li>
+              <li>🚚 Antar-jemput gratis</li>
+              <li>🌸 Parfum premium di semua layanan</li>
+            </ul>
+          </div>
+
+          <div class="hero-card reveal" id="quickCalc">
+            <div class="price-badge">
+              <small>Cuci Lipat</small>
+              <strong>Rp8.000</strong>
+              <small>/ kg</small>
+            </div>
+            <h3>Kalkulator Kilat</h3>
+            <p class="muted">Geser untuk memperkirakan biaya cuci lipat Anda.</p>
+            <div class="weight-display"><span id="qcWeight">3</span> kg</div>
+            <input type="range" id="qcRange" min="1" max="20" step="0.5" value="3" aria-label="Berat cucian" />
+            <div class="qc-scale"><span>1 kg</span><span>20 kg</span></div>
+            <div class="qc-total">
+              <span>Perkiraan biaya</span>
+              <strong id="qcTotal">Rp24.000</strong>
+            </div>
+            <button class="btn btn-primary btn-block" id="qcOrder">Pesan dengan berat ini</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section" id="layanan">
+        <div class="section-head reveal">
+          <span class="eyebrow">Layanan &amp; Harga</span>
+          <h2>Pilih layanan sesuai kebutuhan</h2>
+          <p class="muted">Harga transparan, tanpa biaya tersembunyi.</p>
+        </div>
+        <div class="grid services-grid" id="servicesGrid">
+          <div class="skeleton card"></div><div class="skeleton card"></div><div class="skeleton card"></div><div class="skeleton card"></div>
+        </div>
+
+        <div class="addons-strip reveal" id="addonsStrip"></div>
+      </div>
+
+      <div class="section steps-section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="eyebrow">Cara Kerja</span>
+            <h2>Semudah 1 – 2 – 3 – 4</h2>
+          </div>
+          <div class="grid steps-grid">
+            <div class="step reveal"><span>1</span><h4>Pesan Online</h4><p>Isi berat cucian &amp; pilih layanan. Harga langsung terhitung.</p></div>
+            <div class="step reveal"><span>2</span><h4>Serahkan Cucian</h4><p>Antar ke outlet atau pilih antar-jemput gratis (Kompleks Perumahan Anging Mammiri).</p></div>
+            <div class="step reveal"><span>3</span><h4>Pantau Proses</h4><p>Lacak status cuci, kering, lipat secara real-time.</p></div>
+            <div class="step reveal"><span>4</span><h4>Ambil &amp; Bayar</h4><p>Bayar tunai, transfer, QRIS, atau e-wallet.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section" id="keunggulan">
+        <div class="section-head reveal">
+          <span class="eyebrow">Kenapa Mammy Laundry?</span>
+          <h2>Berpengalaman lebih dari 10 tahun</h2>
+          <p class="muted">Sejak lebih dari satu dekade, kami merawat pakaian pelanggan seperti merawat milik keluarga sendiri.</p>
+        </div>
+        <div class="highlights reveal">
+          <div class="highlight highlight-main">
+            <div class="highlight-number">10<span>+</span></div>
+            <h4>Tahun Pengalaman</h4>
+            <p>Lebih dari 10 tahun melayani cucian kiloan, bed cover, dan seprei dengan sepenuh hati.</p>
+          </div>
+          <div class="highlight">
+            <div class="highlight-icon" aria-hidden="true">🌸</div>
+            <h4>Parfum Premium di Semua Layanan</h4>
+            <p>Tanpa biaya tambahan — cucian bersih, wangi, dan dilipat rapi.</p>
+          </div>
+          <div class="highlight">
+            <div class="highlight-icon" aria-hidden="true">🚚</div>
+            <h4>Gratis Antar-Jemput</h4>
+            <p>Khusus area Kompleks Perumahan Anging Mammiri. Tinggal pesan, kami yang jemput.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MAPS: lokasi Mammy Laundry (paling bawah beranda, di atas footer) ===== -->
+      <section class="map-section" aria-label="Lokasi Mammy Laundry">
+        <iframe
+          class="map-frame"
+          title="Peta lokasi Mammy Laundry"
+          src="https://maps.google.com/maps?q=-5.1804627,119.454356&amp;z=16&amp;hl=id&amp;output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+        <span class="map-label">📍 TEMUKAN KAMI</span>
+        <div class="map-card">
+          <h4>🧺 Mammy Laundry</h4>
+          <p>Anging Mammiri Residence, Karunrung,<br />Kec. Rappocini, Kota Makassar,<br />Sulawesi Selatan 90222</p>
+          <p class="map-hours">🕗 Setiap hari, 08.00 – 21.00 WITA</p>
+          <a class="btn btn-primary btn-sm" href="https://maps.app.goo.gl/UudZdD4FZ1FGFaN86" target="_blank" rel="noopener noreferrer">Buka di Google Maps ↗</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= PESAN (WIZARD) ================= -->
+    <section class="page container section" data-page="pesan" hidden>
+      <div class="section-head">
+        <span class="eyebrow">Pesan Laundry</span>
+        <h2>Buat pesanan baru</h2>
+      </div>
+      <div class="order-layout">
+        <form class="card wizard" id="orderForm" novalidate>
+          <ol class="stepper" id="stepper">
+            <li class="active">Layanan</li>
+            <li>Detail</li>
+            <li>Data Diri</li>
+            <li>Konfirmasi</li>
+          </ol>
+
+          <fieldset class="wizard-step active" data-step="0">
+            <legend>Pilih jenis layanan <small class="muted">(boleh lebih dari satu, cth. Cuci Lipat + Seprei + Bed Cover)</small></legend>
+            <div class="service-options" id="serviceOptions"></div>
+          </fieldset>
+
+          <fieldset class="wizard-step" data-step="1">
+            <legend>Berat / jumlah tiap layanan &amp; layanan tambahan</legend>
+            <div class="field">
+              <span>Rincian item <small class="muted" id="selectedCount"></small></span>
+              <div class="item-quantities" id="itemQuantities"></div>
+              <small class="muted">Kiloan maks. 50 kg (boleh perkiraan, ditimbang ulang di outlet) · satuan maks. 20 pcs per layanan.</small>
+            </div>
+            <div class="addon-options" id="addonOptions"></div>
+            <label class="field">
+              <span>Kode promo (opsional)</span>
+              <input type="text" id="promoCode" name="promoCode" placeholder="cth. MAMMYHEMAT" autocomplete="off" />
+            </label>
+          </fieldset>
+
+          <fieldset class="wizard-step" data-step="2">
+            <legend>Data pelanggan</legend>
+            <label class="field"><span>Nama lengkap</span><input type="text" id="customerName" name="customerName" placeholder="Nama Anda" autocomplete="name" /></label>
+            <label class="field"><span>Nomor HP / WhatsApp</span><input type="tel" id="phone" name="phone" placeholder="08xxxxxxxxxx" autocomplete="tel" /></label>
+            <label class="field"><span>Alamat <small class="muted" id="addressHint">(wajib untuk antar-jemput — khusus Kompleks Anging Mammiri)</small></span><textarea id="address" name="address" rows="2" placeholder="Alamat lengkap"></textarea></label>
+            <label class="field"><span>Catatan (opsional)</span><textarea id="notes" name="notes" rows="2" maxlength="200" placeholder="cth. pisahkan pakaian putih"></textarea></label>
+          </fieldset>
+
+          <fieldset class="wizard-step" data-step="3">
+            <legend>Periksa kembali pesanan Anda</legend>
+            <div id="confirmBox" class="confirm-box"></div>
+          </fieldset>
+
+          <div class="form-errors" id="formErrors" role="alert"></div>
+
+          <div class="wizard-nav">
+            <button type="button" class="btn btn-ghost" id="prevStep" disabled>← Kembali</button>
+            <button type="button" class="btn btn-primary" id="nextStep">Lanjut →</button>
+          </div>
+        </form>
+
+        <aside class="card summary" id="summary">
+          <h3>Ringkasan Biaya</h3>
+          <div id="summaryBody" class="summary-body"><p class="muted">Pilih layanan untuk melihat harga.</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= LACAK ================= -->
+    <section class="page container section" data-page="lacak" hidden>
+      <div class="section-head">
+        <span class="eyebrow">Lacak Cucian</span>
+        <h2>Sudah sampai mana cucian Anda?</h2>
+      </div>
+      <form class="search-bar card" id="trackForm">
+        <input type="text" id="trackCode" placeholder="Masukkan kode pesanan, cth. ML-261205-AB12" autocomplete="off" />
+        <button class="btn btn-primary" type="submit">Lacak</button>
+      </form>
+      <div id="trackResult"></div>
+    </section>
+
+    <!-- ================= RIWAYAT ================= -->
+    <section class="page container section" data-page="riwayat" hidden>
+      <div class="section-head">
+        <span class="eyebrow">Riwayat &amp; Notifikasi</span>
+        <h2>Pesanan dan pesan untuk Anda</h2>
+      </div>
+      <form class="search-bar card" id="historyForm">
+        <input type="tel" id="historyPhone" placeholder="Masukkan nomor HP Anda" autocomplete="tel" />
+        <button class="btn btn-primary" type="submit">Tampilkan</button>
+      </form>
+      <div class="history-layout" id="historyResult"></div>
+    </section>
+
+    <!-- ================= ADMIN ================= -->
+    <section class="page container section" data-page="admin" hidden>
+      <div id="adminLogin" class="card admin-login">
+        <h2>🔐 Masuk Admin</h2>
+        <p class="muted">Gunakan kunci admin untuk mengelola pesanan.</p>
+        <form id="adminLoginForm">
+          <input type="password" id="adminKey" placeholder="Kunci admin" autocomplete="current-password" />
+          <button class="btn btn-primary btn-block" type="submit">Masuk</button>
+        </form>
+      </div>
+      <div id="adminPanel" hidden>
+        <div class="admin-head">
+          <div>
+            <span class="eyebrow">Dasbor Admin</span>
+            <h2>Kelola Pesanan</h2>
+          </div>
+          <div class="admin-actions">
+            <span class="live-dot" title="Pembaruan otomatis tiap 5 detik">Live</span>
+            <button class="btn btn-ghost btn-sm" id="adminLogout">Keluar</button>
+          </div>
+        </div>
+        <div class="grid stats-grid" id="adminStats"></div>
+        <div class="card health-card" id="healthCard"></div>
+        <div class="card">
+          <div class="table-tools">
+            <div class="chips" id="statusFilter"></div>
+            <input type="search" id="adminSearch" placeholder="Cari kode / nama..." />
+          </div>
+          <div class="table-wrap"><table class="orders-table" id="ordersTable"></table></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#/" class="brand brand-light"><span class="brand-icon">🧺</span><span>Mammy<b>Laundry</b></span></a>
+        <p>Laundry kiloan dengan sentuhan kasih sayang seorang ibu. Bersih, wangi, dan rapi setiap hari.</p>
+      </div>
+      <div>
+        <h5>Layanan</h5>
+        <ul id="footerServices"><li>Cuci Lipat — Rp8.000/kg</li></ul>
+      </div>
+      <div>
+        <h5>Jam Operasional</h5>
+        <ul><li>Senin – Minggu</li><li>08.00 – 21.00 WITA</li></ul>
+      </div>
+      <div>
+        <h5>Temukan Kami</h5>
+        <ul>
+          <li>Anging Mammiri Residence, Karunrung, Rappocini, Makassar 90222</li>
+          <li><a href="https://maps.app.goo.gl/UudZdD4FZ1FGFaN86" target="_blank" rel="noopener noreferrer">📍 Petunjuk arah</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">© <span id="year"></span> Mammy Laundry · Proyek Arsitektur Perangkat Lunak</div>
+  </footer>
+
+  <!-- Modal & toast -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close aria-label="Tutup">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

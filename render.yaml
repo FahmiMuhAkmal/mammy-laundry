@@ -1,0 +1,21 @@
+# Blueprint Render: deploy gratis dari repo GitHub (otomatis redeploy setiap push).
+services:
+  - type: web
+    name: mammy-laundry
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"
+      # Kunci admin diisi sendiri saat membuat Blueprint (jangan pakai default di repo publik)
+      - key: ADMIN_KEY
+        sync: false
+      - key: INTERNAL_KEY
+        generateValue: true

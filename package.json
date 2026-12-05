@@ -1,0 +1,13 @@
+{
+  "name": "mammy-laundry",
+  "version": "1.0.0",
+  "description": "Sistem pemesanan laundry Mammy Laundry - penerapan SOLID, design patterns, layered, client-server & microservices",
+  "private": true,
+  "scripts": {
+    "start": "node start.js",
+    "test": "node --test test/domain.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

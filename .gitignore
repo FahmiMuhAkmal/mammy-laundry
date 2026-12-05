@@ -1,0 +1,8 @@
+node_modules/
+# Database JSON tiap service berisi data pelanggan, dibuat otomatis saat server berjalan
+services/*/data/
+*.tmp
+.env
+*.log
+*.docx
+~$*
