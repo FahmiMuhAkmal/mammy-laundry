@@ -34,7 +34,7 @@ Repo GitHub: https://github.com/FahmiMuhAkmal/mammy-laundry
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/FahmiMuhAkmal/mammy-laundry)
 
-Catatan paket gratis Render: server tidur setelah ±15 menit tanpa pengunjung (akses pertama butuh ±1 menit untuk bangun), dan data JSON kembali kosong setiap redeploy/restart.
+Catatan paket gratis Render: akun baru wajib verifikasi kartu (otorisasi sementara $1, tidak ditagih); server tidur setelah ±15 menit tanpa pengunjung (akses pertama butuh ±1 menit untuk bangun), dan data JSON kembali kosong setiap redeploy/restart. Alternatif manual: *New → Web Service → Public Git Repository*, build `npm install`, start `npm start`, paket Free, env `ADMIN_KEY`, `TRUST_PROXY=1`, `INTERNAL_KEY`.
 
 **GitHub Codespaces (sementara):** *Code → Codespaces → Create codespace on main*. Server otomatis berjalan (`.devcontainer/`); di tab **Ports**, ubah port 3000 menjadi **Public** agar bisa dibuka siapa saja. Codespace berhenti ketika tidak aktif.
 
