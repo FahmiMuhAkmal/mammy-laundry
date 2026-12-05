@@ -36,7 +36,7 @@ Repo GitHub: https://github.com/FahmiMuhAkmal/mammy-laundry
 
 Catatan paket gratis Render: akun baru wajib verifikasi kartu (otorisasi sementara $1, tidak ditagih); server tidur setelah ±15 menit tanpa pengunjung (akses pertama butuh ±1 menit untuk bangun), dan data JSON kembali kosong setiap redeploy/restart. Alternatif manual: *New → Web Service → Public Git Repository*, build `npm install`, start `npm start`, paket Free, env `ADMIN_KEY`, `TRUST_PROXY=1`, `INTERNAL_KEY`.
 
-**GitHub Codespaces (sementara):** *Code → Codespaces → Create codespace on main*. Server otomatis berjalan (`.devcontainer/`); di tab **Ports**, ubah port 3000 menjadi **Public** agar bisa dibuka siapa saja. Codespace berhenti ketika tidak aktif.
+**GitHub Codespaces (sementara, yang dipakai saat ini):** *Code → Codespaces → Create codespace on main*. Server otomatis berjalan setiap codespace menyala (`postStartCommand` di `.devcontainer/`). Jadikan link publik dengan `gh codespace ports visibility 3000:public -c <nama-codespace>` (atau tab **Ports** → *Port Visibility → Public*). Kunci admin online disimpan sebagai *Codespaces secret* `ADMIN_KEY`. Codespace berhenti setelah 4 jam tanpa aktivitas; nyalakan lagi dari https://github.com/codespaces.
 
 ## Fitur Website
 
