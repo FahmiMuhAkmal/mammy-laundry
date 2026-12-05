@@ -1,9 +1,13 @@
 {
   "name": "Mammy Laundry",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": {
+    "ghcr.io/devcontainers/features/sshd:1": {}
+  },
+  "containerEnv": { "TRUST_PROXY": "1" },
   "forwardPorts": [3000],
   "portsAttributes": {
     "3000": { "label": "Mammy Laundry", "onAutoForward": "openBrowser" }
   },
-  "postAttachCommand": "npm start"
+  "postStartCommand": "nohup bash -c 'npm start > /tmp/mammy.log 2>&1 &'"
 }
