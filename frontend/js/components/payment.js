@@ -3,6 +3,7 @@ import { api } from '../api.js';
 import { store } from '../store.js';
 import { navigate } from '../router.js';
 import { modal, toast, toastError, copyText } from './ui.js';
+import { celebrate } from './effects.js';
 
 const METHOD_ICONS = { TUNAI: '💵', TRANSFER: '🏦', QRIS: '🔳', EWALLET: '📱' };
 
@@ -36,6 +37,7 @@ function renderQr(text) {
 
 function renderResult(root, payment, onDone) {
   const lunas = payment.status === 'LUNAS';
+  if (lunas) celebrate();
   root.innerHTML = `
     <div class="center">
       <div class="success-icon">${lunas ? '🎉' : '⏳'}</div>
@@ -102,6 +104,7 @@ export function openOrderCreated(order) {
       <button class="btn btn-ghost" id="payLater">Bayar Nanti</button>
       <button class="btn btn-primary" id="payNow">Bayar Sekarang</button>
     </div>`, { onClose: () => navigate(`/lacak/${order.code}`) });
+  celebrate();
 
   $('#copyCode', root).addEventListener('click', () => copyText(order.code));
   $('#payLater', root).addEventListener('click', () => modal.close());

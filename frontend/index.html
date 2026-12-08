@@ -37,7 +37,7 @@
         <div class="bubbles" aria-hidden="true"></div>
         <div class="container hero-inner">
           <div class="hero-text reveal">
-            <span class="pill">✨ Laundry kiloan terpercaya di Makassar</span>
+            <span class="pill"><span id="heroPill">✨ Laundry kiloan terpercaya di Makassar</span><span class="caret" aria-hidden="true"></span></span>
             <h1>Cucian Bersih, Wangi &amp; Rapi.<br /><span class="gradient-text">Serahkan pada Mammy!</span></h1>
             <p>Pesan online dalam 1 menit, pantau proses cucian secara real-time, dan bayar sesuka Anda — tunai, transfer, QRIS, atau e-wallet.</p>
             <div class="hero-cta">
@@ -59,9 +59,15 @@
             </div>
             <h3>Kalkulator Kilat</h3>
             <p class="muted">Geser untuk memperkirakan biaya cuci lipat Anda.</p>
-            <div class="weight-display"><span id="qcWeight">3</span> kg</div>
+            <div class="weight-display"><span class="qc-basket" id="qcBasket" aria-hidden="true">🧺</span><span id="qcWeight">3</span> kg</div>
             <input type="range" id="qcRange" min="1" max="20" step="0.5" value="3" aria-label="Berat cucian" />
             <div class="qc-scale"><span>1 kg</span><span>20 kg</span></div>
+            <div class="qc-presets" role="group" aria-label="Pilihan cepat berat">
+              <button type="button" class="qc-preset" data-kg="2">👤 Sendiri · 2 kg</button>
+              <button type="button" class="qc-preset" data-kg="5">👫 Berdua · 5 kg</button>
+              <button type="button" class="qc-preset" data-kg="10">👨‍👩‍👧 Keluarga · 10 kg</button>
+            </div>
+            <p class="qc-hint" id="qcHint">± 12 potong pakaian</p>
             <div class="qc-total">
               <span>Perkiraan biaya</span>
               <strong id="qcTotal">Rp24.000</strong>
@@ -90,11 +96,12 @@
             <span class="eyebrow">Cara Kerja</span>
             <h2>Semudah 1 – 2 – 3 – 4</h2>
           </div>
+          <div class="steps-progress" aria-hidden="true"><span></span></div>
           <div class="grid steps-grid">
             <div class="step reveal"><span>1</span><h4>Pesan Online</h4><p>Isi berat cucian &amp; pilih layanan. Harga langsung terhitung.</p></div>
-            <div class="step reveal"><span>2</span><h4>Serahkan Cucian</h4><p>Antar ke outlet atau pilih antar-jemput gratis (Kompleks Perumahan Anging Mammiri).</p></div>
-            <div class="step reveal"><span>3</span><h4>Pantau Proses</h4><p>Lacak status cuci, kering, lipat secara real-time.</p></div>
-            <div class="step reveal"><span>4</span><h4>Ambil &amp; Bayar</h4><p>Bayar tunai, transfer, QRIS, atau e-wallet.</p></div>
+            <div class="step reveal" style="--delay:100ms"><span>2</span><h4>Serahkan Cucian</h4><p>Antar ke outlet atau pilih antar-jemput gratis (Kompleks Perumahan Anging Mammiri).</p></div>
+            <div class="step reveal" style="--delay:200ms"><span>3</span><h4>Pantau Proses</h4><p>Lacak status cuci, kering, lipat secara real-time.</p></div>
+            <div class="step reveal" style="--delay:300ms"><span>4</span><h4>Ambil &amp; Bayar</h4><p>Bayar tunai, transfer, QRIS, atau e-wallet.</p></div>
           </div>
         </div>
       </div>
@@ -107,7 +114,7 @@
         </div>
         <div class="highlights reveal">
           <div class="highlight highlight-main">
-            <div class="highlight-number">10<span>+</span></div>
+            <div class="highlight-number"><b data-count="10">10</b><span>+</span></div>
             <h4>Tahun Pengalaman</h4>
             <p>Lebih dari 10 tahun melayani cucian kiloan, bed cover, dan seprei dengan sepenuh hati.</p>
           </div>
@@ -121,6 +128,42 @@
             <h4>Gratis Antar-Jemput</h4>
             <p>Khusus area Kompleks Perumahan Anging Mammiri. Tinggal pesan, kami yang jemput.</p>
           </div>
+        </div>
+        <div class="stats-strip reveal">
+          <div class="stat-item"><strong><b data-count="10">10</b>+</strong><span>Tahun pengalaman</span></div>
+          <div class="stat-item"><strong><b data-count="5">5</b></strong><span>Pilihan layanan</span></div>
+          <div class="stat-item"><strong><b data-count="7">7</b></strong><span>Hari buka per minggu</span></div>
+          <div class="stat-item"><strong><b data-count="13">13</b></strong><span>Jam layanan per hari</span></div>
+        </div>
+      </div>
+
+      <div class="container section faq-section" id="faq">
+        <div class="section-head reveal">
+          <span class="eyebrow">Pertanyaan Umum</span>
+          <h2>Ada yang ingin ditanyakan?</h2>
+          <p class="muted">Klik pertanyaan untuk melihat jawabannya.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>Berapa harga cuci lipat di Mammy Laundry?</summary>
+            <div class="faq-body">Cuci Lipat hanya <b>Rp8.000/kg</b> dan sudah termasuk parfum premium. Gunakan Kalkulator Kilat di atas untuk memperkirakan biayanya.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Berapa lama cucian saya selesai?</summary>
+            <div class="faq-body">Cuci Lipat ± 2 hari, Cuci Setrika ± 3 hari, dan Setrika Saja ± 1 hari. Butuh cepat? Pilih <b>Express 1 Hari</b> (+50% harga layanan).</div>
+          </details>
+          <details class="faq-item">
+            <summary>Apakah ada layanan antar-jemput?</summary>
+            <div class="faq-body">Ada, dan <b>GRATIS</b> untuk area Kompleks Perumahan Anging Mammiri. Centang "Antar-Jemput" saat membuat pesanan dan isi alamat Anda.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Bisakah memesan beberapa layanan sekaligus?</summary>
+            <div class="faq-body">Bisa. Dalam satu pesanan Anda dapat menggabungkan, misalnya, Cuci Lipat + Seprei + Bed Cover — rinciannya tampil seperti struk.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Bagaimana cara membayar dan memantau cucian?</summary>
+            <div class="faq-body">Bayar tunai, transfer, QRIS, atau e-wallet. Pantau status cucian lewat menu <a href="#/lacak">Lacak</a> memakai kode pesanan, atau lihat semua pesanan di menu <a href="#/riwayat">Riwayat</a> memakai nomor HP.</div>
+          </details>
         </div>
       </div>
 
@@ -300,6 +343,7 @@
     </div>
   </div>
   <div class="toasts" id="toasts" aria-live="polite"></div>
+  <button class="to-top" id="toTop" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
 
   <script type="module" src="/js/main.js"></script>
 </body>

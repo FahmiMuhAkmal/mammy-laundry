@@ -9,6 +9,7 @@ import { initOrderWizard } from './components/orderWizard.js';
 import { initTracking } from './components/tracking.js';
 import { initHistory } from './components/history.js';
 import { initAdmin } from './components/admin.js';
+import { initEffects } from './components/effects.js';
 
 function initNavbar() {
   const navbar = $('#navbar');
@@ -39,5 +40,6 @@ initOrderWizard();
 initTracking();
 initHistory();
 initAdmin();
+initEffects();
 initRouter();
 loadCatalog();
